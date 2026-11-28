@@ -1,7 +1,7 @@
 import { ReactElement, useState } from "react";
 import styles from "./Actual.module.css";
 import ProductCard from "../../../ProductCard/ProductCard";
-import catalogCards from "../../../../mocks/catalogCards";
+import { products } from "../../../../shop/products";
 
 function Actual(): ReactElement {
     const [cardsCount, setCardsCount] = useState<number>(4);
@@ -15,9 +15,9 @@ function Actual(): ReactElement {
             <div className={styles.container}>
                 <h2 className={styles.title}>Актуальное</h2>
                 <ul className={styles.list}>
-                    {catalogCards.slice(0, cardsCount).map(({ image, title, price, id }, index: number) => {
+                    {products.slice(0, cardsCount).map((product) => {
                         return (
-                            <ProductCard key={index} id={id} image={image} title={title} price={price} type={"actualCard"} />
+                            <ProductCard key={product.id} product={product} type="actualCard" />
                         )
                     })}
                 </ul>

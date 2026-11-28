@@ -42,7 +42,7 @@ const catalogCards = [
         id: 4,
         type: CardTypeEnum.CLOACK,
         image: fourthImage,
-        title: `Плащь Advolatum соцветие`,
+        title: `Плащ Advolatum соцветие`,
         price: `4100`,
     },
     {
@@ -112,7 +112,7 @@ const catalogCards = [
         id: 14,
         type: CardTypeEnum.CLOACK,
         image: fourteenthImage,
-        title: `Плащь Advolatum соцветие`,
+        title: `Плащ Advolatum соцветие`,
         price: `6100`,
     },
     {

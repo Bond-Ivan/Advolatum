@@ -1,26 +1,10 @@
-import { ReactElement } from "react";
-import styles from "./MenuGender.module.css";
+import { Link } from 'react-router-dom';
+import styles from './MenuGender.module.css';
 
-function Menugender(): ReactElement {
-    return (
-        <ul className={styles.list}>
-            <li>
-                <a href="#" className={styles.link}>
-                    Девушкам
-                </a>
-            </li>
-            <li>
-                <a href="#" className={styles.link}>
-                    Мужчинам
-                </a>
-            </li>
-            <li>
-                <a href="#" className={styles.link}>
-                    Унисекс
-                </a>
-            </li>
-        </ul>
-    )
+export default function MenuGender() {
+  return <nav aria-label="Категории покупателей"><ul className={styles.list}>
+    <li><Link to="/catalog" className={styles.link}>Девушкам</Link></li>
+    <li><Link to="/catalog" className={styles.link}>Мужчинам</Link></li>
+    <li><Link to="/catalog" className={styles.link}>Унисекс</Link></li>
+  </ul></nav>;
 }
-
-export default Menugender;

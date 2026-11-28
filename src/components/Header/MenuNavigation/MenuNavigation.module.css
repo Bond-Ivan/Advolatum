@@ -43,6 +43,8 @@
     color: #D1C12B;
 }
 
+.link[aria-current="page"]{color:#d1c12b}
+
 @media (max-width: 1120px) {
     .list {
         gap: 20px;

@@ -40,6 +40,9 @@
 
 .image {
     border-radius: 10px 10px 0 0;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
 }
 
 .actualTitle,
@@ -56,6 +59,8 @@
     color: #FFFFFF;
     text-transform: uppercase;
 }
+
+.actualTitle a,.catalogTitle a{color:#fff}.actualTitle{padding:0 10px}.catalogTitle{padding:0 10px}.actualItem,.catalogItem{max-width:none}.box{justify-content:space-between;align-items:end;gap:8px}.actualPrice,.catalogPrice{margin-right:0;white-space:nowrap}.actualButton,.catalogButton{color:#fff;text-decoration:underline}.innerCard{height:100%;overflow:hidden}
 
 .actualPrice,
 .catalogPrice {
@@ -155,5 +160,25 @@
 
     .actualItem {
         max-width: 180px;
+    }
+}
+
+@media (max-width: 680px) {
+    .box {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .actualPrice,
+    .catalogPrice {
+        margin-right: 0;
+        width: 100%;
+    }
+
+    .actualButton,
+    .catalogButton {
+        font-size: 15px;
+        line-height: 1.3;
     }
 }

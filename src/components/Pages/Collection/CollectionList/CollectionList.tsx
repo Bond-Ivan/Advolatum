@@ -1,7 +1,7 @@
 import { ReactElement, useState } from "react";
 import styles from "./CollectionList.module.css";
 import ProductCard from "../../../ProductCard/ProductCard";
-import catalogCards from "../../../../mocks/catalogCards";
+import { products } from "../../../../shop/products";
 
 function CollectionList(): ReactElement {
     const [cardsCount, setCardsCount] = useState<number>(4);
@@ -15,9 +15,9 @@ function CollectionList(): ReactElement {
             <div className={styles.container}>
                 <h2 className={styles.title}>Товары коллекции</h2>
                 <ul className={styles.list}>
-                    {catalogCards.slice(0, cardsCount).map(({ id, image, title, price }, index: number) => {
+                    {products.slice(0, cardsCount).map((product) => {
                         return (
-                            <ProductCard key={index} id={id} image={image} title={title} price={price} />
+                            <ProductCard key={product.id} product={product} />
                         )
                     })}
                 </ul>

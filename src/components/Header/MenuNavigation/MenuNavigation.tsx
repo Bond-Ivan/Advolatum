@@ -1,66 +1,20 @@
-import { ReactElement, useEffect, useState } from "react";
-import styles from "./MenuNavigation.module.css";
-import { Link } from "react-router-dom";
+import { NavLink } from 'react-router-dom';
+import { useCart } from '../../../shop/useCart';
+import { cartTotals } from '../../../shop/cartLogic';
+import styles from './MenuNavigation.module.css';
 
-function MenuNavigation(): ReactElement {
-    const [totalItems, setTotalItems] = useState<number>(0);
+const links = [
+  { to: '/', label: 'Главная' },
+  { to: '/collection', label: 'Коллекции' },
+  { to: '/aboutUs', label: 'О нас' },
+  { to: '/contacts', label: 'Контакты' },
+  { to: '/basket', label: 'Корзина' },
+];
 
-    const updateTotalItems = () => {
-        const basketList = JSON.parse(localStorage.getItem('basket') || '[]');
-        const count = basketList.reduce((acc: number, item: { count: number }) => acc + item.count, 0);
-        setTotalItems(count);
-    };
-
-    useEffect(() => {
-        updateTotalItems();
-        
-        const handleStorageChange = () => {
-            updateTotalItems();
-        };
-
-        window.addEventListener('storage', handleStorageChange);
-        return () => {
-            window.removeEventListener('storage', handleStorageChange);
-        };
-    }, []);
-
-    return (
-        <nav className={styles.navigation}>
-            <ul className={styles.list}>
-                <li>
-                    <Link to="/" className={styles.link}>
-                        Главная
-                    </Link>
-                </li>
-                <li>
-                    <Link to="/collection" className={styles.link}>
-                        Коллекции
-                    </Link>
-                </li>
-                <li>
-                    <Link to="/aboutUs" className={styles.link}>
-                        О нас
-                    </Link>
-                </li>
-                <li>
-                    <Link to="/contacts" className={styles.link}>
-                        Контакты
-                    </Link>
-                </li>
-                <li className={styles.item}>
-                    <Link to="/basket" className={styles.link}>
-                        Корзина
-                    </Link>
-
-                    {totalItems !== 0 && (
-                        <span className={styles.count}>
-                            {totalItems}
-                        </span>
-                    )}
-                </li>
-            </ul>
-        </nav>
-    )
+export default function MenuNavigation({ onNavigate }: { onNavigate?: () => void }) {
+  const { items } = useCart();
+  const count = cartTotals(items).count;
+  return <nav className={styles.navigation} aria-label="Главное меню"><ul className={styles.list}>{links.map(({ to, label }) =>
+    <li key={to} className={styles.item}><NavLink to={to} end={to === '/'} onClick={onNavigate} className={styles.link}>{label}</NavLink>{to === '/basket' && count > 0 && <span className={styles.count}>{count}</span>}</li>
+  )}</ul></nav>;
 }
-
-export default MenuNavigation;
