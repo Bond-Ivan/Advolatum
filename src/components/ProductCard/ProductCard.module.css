@@ -1,184 +1,123 @@
 @keyframes cardVisible {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .actualItem,
 .catalogItem {
-    border-radius: 10px;
-    max-width: 270px;
-    width: 100%;
-    margin: 0 auto;
-    position: relative;
-    perspective: 1000px;
-    animation: cardVisible 1.5s;
+  width: 100%;
+  max-width: 270px;
+  margin: 0 auto;
+  border-radius: 10px;
+  animation: cardVisible .6s ease both;
 }
 
 .innerCard {
-    position: relative;
-    transition: transform 0.2s ease-out;
-    transform-style: preserve-3d;
-    background-color: #10171F;
-    border-radius: 10px;
-}
-
-.glare {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: 10px;
-    opacity: 0.6;
-    pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #10171f;
 }
 
 .image {
-    border-radius: 10px 10px 0 0;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
+  display: block;
+  width: 100%;
+  aspect-ratio: 270 / 370;
+  object-fit: cover;
 }
 
 .actualTitle,
 .catalogTitle {
-    max-width: 300px;
-    margin-top: 6px;
-    margin-bottom: 15px;
-    font-size: 20px;
-    font-weight: 400;
-    line-height: 20px;
-    text-align: left;
-    text-underline-position: from-font;
-    text-decoration-skip-ink: none;
-    color: #FFFFFF;
-    text-transform: uppercase;
+  flex: 1;
+  margin: 0 0 16px;
+  padding: 10px 12px 0;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
 }
 
-.actualTitle a,.catalogTitle a{color:#fff}.actualTitle{padding:0 10px}.catalogTitle{padding:0 10px}.actualItem,.catalogItem{max-width:none}.box{justify-content:space-between;align-items:end;gap:8px}.actualPrice,.catalogPrice{margin-right:0;white-space:nowrap}.actualButton,.catalogButton{color:#fff;text-decoration:underline}.innerCard{height:100%;overflow:hidden}
-
-.actualPrice,
-.catalogPrice {
-    display: block;
-    margin-right: 40px;
-    font-size: 20px;
-    font-weight: 400;
-    line-height: 20px;
-    text-align: left;
-    text-underline-position: from-font;
-    text-decoration-skip-ink: none;
-    color: #FFFFFF;
+.actualTitle a,
+.catalogTitle a {
+  color: inherit;
 }
 
 .box {
-    display: flex;
-    padding: 0 10px 10px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 0 12px 14px;
+}
+
+.actualPrice,
+.catalogPrice,
+.actualButton,
+.catalogButton {
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .actualButton,
 .catalogButton {
-    font-size: 20px;
-    font-weight: 400;
-    line-height: 20px;
-    text-align: left;
-    text-decoration-line: underline;
-    text-decoration-style: solid;
-    text-underline-position: from-font;
-    text-decoration-skip-ink: none;
-    color: #FFFFFF;
-    text-transform: uppercase;
-    transition: all 0.3s ease-in-out;
-    position: relative;
-    z-index: 1;
+  max-width: 100%;
+  text-decoration: underline;
+  transition: color .3s ease;
 }
 
-.catalogButton:hover,
-.actualButton:hover {
-    color: #D1C12B;
-    text-decoration-color: #D1C12B;
-    transform: scale(1.05) translateY(-2px);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+.actualButton:hover,
+.catalogButton:hover {
+  color: #d1c12b;
+}
+
+.innerCard a:focus-visible {
+  outline: 3px solid #d1c12b;
+  outline-offset: -3px;
 }
 
 @media (max-width: 900px) {
-    .actualItem {
-        max-width: 230px;
-    }
+  .actualTitle,
+  .catalogTitle {
+    font-size: 17px;
+  }
 
-    .actualPrice {
-        font-size: 18px;
-        line-height: 18px;
-    }
-
-    .actualButton {
-        font-size: 18px;
-        line-height: 18px;
-    }
-
-    .catalogTitle {
-        font-size: 15px;
-        line-height: 15px;
-    }
-
-    .catalogPrice {
-        margin-right: 20px;
-        font-size: 15px;
-        line-height: 15px;
-    }
-
-    .catalogButton {
-        font-size: 15px;
-        line-height: 15px;
-    }
-
-    .catalogItem {
-        max-width: 180px;
-    }
+  .actualPrice,
+  .catalogPrice,
+  .actualButton,
+  .catalogButton {
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 600px) {
-    .actualTitle {
-        font-size: 15px;
-        line-height: 15px;
-    }
+  .actualTitle,
+  .catalogTitle {
+    margin-bottom: 10px;
+    padding: 8px 8px 0;
+    font-size: 14px;
+  }
 
-    .actualPrice {
-        margin-right: 20px;
-        font-size: 15px;
-        line-height: 15px;
-    }
+  .box {
+    padding: 0 8px 10px;
+  }
 
-    .actualButton {
-        font-size: 15px;
-        line-height: 15px;
-    }
-
-    .actualItem {
-        max-width: 180px;
-    }
+  .actualPrice,
+  .catalogPrice,
+  .actualButton,
+  .catalogButton {
+    font-size: 14px;
+  }
 }
 
-@media (max-width: 680px) {
-    .box {
-        flex-wrap: wrap;
-        align-items: flex-start;
-        gap: 8px;
-    }
-
-    .actualPrice,
-    .catalogPrice {
-        margin-right: 0;
-        width: 100%;
-    }
-
-    .actualButton,
-    .catalogButton {
-        font-size: 15px;
-        line-height: 1.3;
-    }
+@media (prefers-reduced-motion: reduce) {
+  .actualItem,
+  .catalogItem {
+    animation: none;
+  }
 }

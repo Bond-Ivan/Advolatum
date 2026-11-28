@@ -1,65 +1,154 @@
 .container {
-    margin: 0 auto;
-    max-width: 1720px;
-    padding: 0 60px;
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: 0 60px;
 }
-
-.filters{display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:190px}.filterTitle{font-size:30px;color:#fff;text-transform:uppercase;margin-bottom:10px}.filterButton{font-size:20px;color:#fff;text-transform:uppercase;text-align:left}.filterButton:hover,.filterButton[aria-pressed="true"]{color:#d1c12b}.colors{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.colorButton{width:32px;height:32px;display:grid;place-items:center;color:#fff;border:2px solid transparent;border-radius:50%;font:24px Arial}.colorButton[aria-pressed="true"]{border-color:#d1c12b}.colorButton span{width:22px;height:22px;border-radius:50%;border:1px solid #aaa}.results{flex:1;min-width:0}.count{color:#b7c0c9;font-size:16px;margin-bottom:20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}.more{display:block;margin:45px auto 0;color:#fff;text-decoration:underline;text-transform:uppercase;font-size:20px}.empty{color:#fff;font:18px Arial,sans-serif}.filters button:focus-visible,.results button:focus-visible{outline:3px solid #d1c12b;outline-offset:4px}
 
 .wrapper {
-    padding: 160px 0 100px 0;
-    display: flex;
+  display: flex;
+  gap: clamp(40px, 6vw, 100px);
+  padding: 160px 0 100px;
+  background: url("../../../assets/collection-phone.png") no-repeat left 20px / 100% 130px;
+}
+
+.filters {
+  display: flex;
+  flex: 0 0 190px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.filterTitle {
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: 30px;
+  text-transform: uppercase;
+}
+
+.filterButton {
+  color: #fff;
+  font-size: 20px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.filterButton:hover,
+.filterButton[aria-pressed="true"] {
+  color: #d1c12b;
+}
+
+.colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.colorButton {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  color: #fff;
+  font: 24px Arial, sans-serif;
+}
+
+.colorButton[aria-pressed="true"] {
+  border-color: #d1c12b;
+}
+
+.colorButton span {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #aaa;
+  border-radius: 50%;
+}
+
+.results {
+  flex: 1;
+  min-width: 0;
+}
+
+.count {
+  margin-bottom: 20px;
+  color: #b7c0c9;
+  font-size: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 24px;
+}
+
+.more {
+  display: block;
+  margin: 45px auto 0;
+  color: #fff;
+  font-size: 20px;
+  text-decoration: underline;
+  text-transform: uppercase;
+}
+
+.empty {
+  color: #fff;
+  font: 18px Arial, sans-serif;
+}
+
+.filters button:focus-visible,
+.results button:focus-visible {
+  outline: 3px solid #d1c12b;
+  outline-offset: 4px;
+}
+
+@media (max-width: 1050px) {
+  .container {
+    padding: 0 45px;
+  }
+
+  .wrapper {
+    flex-direction: column;
+    gap: 36px;
+    background-position: left 50px;
+    background-size: 100% 100px;
+  }
+
+  .filters {
+    flex: none;
     flex-direction: row;
-    gap: 100px;
-    background-image: url("../../../assets/collection-phone.png");
-    background-repeat: no-repeat;
-    background-position: left 20px;
-    background-size: 100% 130px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+
+  .filterTitle,
+  .colors {
+    width: 100%;
+    margin: 0;
+  }
+
+  .filterButton {
+    font-size: 17px;
+  }
 }
-
-.image {
-    display: none;
-    margin: 0 auto;
-}
-
-@media (max-width: 1120px) {
-    .container {
-        padding: 0 45px;
-    }
-}
-
-@media (max-width: 900px) {
-    .wrapper {
-        gap: 60px;
-    }
-
-    .wrapper {
-        background-position: left 50px;
-        background-size: 100% 100px;
-    }
-}
-
-@media (max-width: 680px) {
-    .image {
-        display: block;
-    }
-
-    .wrapper {
-        flex-direction: column;
-        gap: 40px;
-    }
-}
-
-@media(max-width:680px){.filters{min-width:0;flex-direction:row;flex-wrap:wrap;gap:12px 20px}.filterTitle{width:100%;margin:0}.filterButton{font-size:17px}.colors{width:100%;margin-top:4px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 
 @media (max-width: 600px) {
-    .container {
-        padding: 0 25px;
-    }
+  .container {
+    padding: 0 25px;
+  }
 
-    .wrapper {
-        background-position: left 66px;
-        background-size: 100% 80px;
-        padding-bottom: 60px;
-    }
+  .wrapper {
+    gap: 32px;
+    padding-bottom: 60px;
+    background-position: left 66px;
+    background-size: 100% 80px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
 }
