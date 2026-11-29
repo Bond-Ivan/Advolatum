@@ -130,6 +130,17 @@ legend {
 }
 
 body {
+	min-height: 100vh;
 	font-family: "Uindbase Font 1", Arial, Helvetica, sans-serif;
 	background: linear-gradient(180deg, #0E141C 0%, #0A0F14 100%);
+}
+
+#root {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+#root > footer {
+	margin-top: auto;
 }
